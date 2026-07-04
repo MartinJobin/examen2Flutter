@@ -40,12 +40,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
       Navigator.pushReplacementNamed(context, '/login');
     } on FirebaseAuthException catch (e) {
       String msg = 'Error al registrar';
-      if (e.code == 'email-already-in-use') msg = '❌ Email ya registrado';
-      if (e.code == 'invalid-email') msg = '❌ Email inválido';
-      if (e.code == 'weak-password') msg = '❌ Contraseña débil';
+      if (e.code == 'email-already-in-use') msg = ' Email ya registrado';
+      if (e.code == 'invalid-email') msg = ' Email inválido';
+      if (e.code == 'weak-password') msg = ' Contraseña débil';
       _showAlert('Error', msg);
     } catch (e) {
-      _showAlert('Error', '❌ $e');
+      _showAlert('Error', ' $e');
     }
 
     setState(() => _isLoading = false);

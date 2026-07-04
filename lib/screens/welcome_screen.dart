@@ -33,7 +33,7 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 50),
               
-              // Información del desarrollador
+             
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -42,8 +42,8 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 child: const Column(
                   children: [
-                    Text('👨‍💻 Desarrollador: Jobin Martin Arévalo Manosalvas'),
-                    Text('📌 GitHub: @MartinJobin'),
+                    Text(' Desarrollador: Jobin Martin Arévalo Manosalvas'),
+                    Text(' GitHub: @MartinJobin'),
                   ],
                 ),
               ),

@@ -56,7 +56,7 @@ class _ServiciosScreenState extends State<ServiciosScreen> {
         _error = 'Error de conexión: $e';
         _isLoading = false;
       });
-      print('❌ Error: $e');
+      print(' Error: $e');
     }
   }
 
@@ -70,13 +70,13 @@ class _ServiciosScreenState extends State<ServiciosScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildDetail('🏥 Nombre', servicio['nombre']),
-              _buildDetail('📝 Descripción', servicio['descripcion']),
-              _buildDetail('⏰ Horario', servicio['horario']),
-              _buildDetail('🏢 Proveedor', servicio['proveedor']?['nombre']),
-              _buildDetail('📍 Ciudad', servicio['proveedor']?['ubicacion']?['ciudad']),
-              _buildDetail('📞 Teléfono', servicio['contacto']?['telefono']),
-              _buildDetail('📧 Email', servicio['contacto']?['email']),
+              _buildDetail(' Nombre', servicio['nombre']),
+              _buildDetail(' Descripción', servicio['descripcion']),
+              _buildDetail(' Horario', servicio['horario']),
+              _buildDetail(' Proveedor', servicio['proveedor']?['nombre']),
+              _buildDetail(' Ciudad', servicio['proveedor']?['ubicacion']?['ciudad']),
+              _buildDetail(' Teléfono', servicio['contacto']?['telefono']),
+              _buildDetail(' Email', servicio['contacto']?['email']),
             ],
           ),
         ),

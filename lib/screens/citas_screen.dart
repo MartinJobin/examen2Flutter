@@ -32,12 +32,12 @@ class _CitasScreenState extends State<CitasScreen> {
         'dia': _dia.text.trim(),
         'fechaCreacion': DateTime.now().toIso8601String(),
       });
-      
+
       _especialidad.clear();
       _dia.clear();
-      _showAlert('Éxito', '✅ Cita guardada');
+      _showAlert('Éxito', ' Cita guardada');
     } catch (e) {
-      _showAlert('Error', '❌ $e');
+      _showAlert('Error', ' $e');
     }
 
     setState(() => _isLoading = false);
@@ -136,10 +136,18 @@ class _CitasScreenState extends State<CitasScreen> {
               Navigator.pushReplacementNamed(context, '/servicios');
             },
           ),
+          ListTile(
+            leading: const Icon(Icons.list_alt),
+            title: const Text('Mis Citas'),
+            onTap: () {
+              Navigator.pushReplacementNamed(context, '/ver_citas');
+            },
+          ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
-            title: const Text('Cerrar Sesión', style: TextStyle(color: Colors.red)),
+            title: const Text('Cerrar Sesión',
+                style: TextStyle(color: Colors.red)),
             onTap: () async {
               await FirebaseAuth.instance.signOut();
               if (mounted) Navigator.pushReplacementNamed(context, '/');

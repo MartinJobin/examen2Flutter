@@ -26,15 +26,15 @@ class _LoginScreenState extends State<LoginScreen> {
         email: _email.text.trim(),
         password: _password.text.trim(),
       );
-      Navigator.pushReplacementNamed(context, '/servicios');
+      Navigator.pushNamed(context, '/servicios');
     } on FirebaseAuthException catch (e) {
       String msg = 'Error al iniciar sesión';
-      if (e.code == 'user-not-found') msg = '❌ Usuario no encontrado';
-      if (e.code == 'wrong-password') msg = '❌ Contraseña incorrecta';
-      if (e.code == 'invalid-email') msg = '❌ Email inválido';
+      if (e.code == 'user-not-found') msg = ' Usuario no encontrado';
+      if (e.code == 'wrong-password') msg = ' Contraseña incorrecta';
+      if (e.code == 'invalid-email') msg = ' Email inválido';
       _showAlert('Error de Autenticación', msg);
     } catch (e) {
-      _showAlert('Error', '❌ $e');
+      _showAlert('Error', ' $e');
     }
 
     setState(() => _isLoading = false);

@@ -5,17 +5,17 @@ import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/citas_screen.dart';
 import 'screens/servicios_screen.dart';
+import 'screens/ver_citas_screen.dart'; 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // ✅ Para Web: Firebase ya está inicializado en index.html
-  // Solo verificamos que esté disponible
+
   try {
     await Firebase.initializeApp();
-    print("🔥 Firebase inicializado correctamente");
+    print(" Firebase inicializado correctamente");
   } catch (e) {
-    print("❌ Error al inicializar Firebase: $e");
+    print(" Error al inicializar Firebase: $e");
     // Si falla, intentamos con opciones manuales
     await Firebase.initializeApp(
       options: const FirebaseOptions(
@@ -28,7 +28,7 @@ void main() async {
         appId: "1:417959702455:web:fa020400ee12fb4ef30232",
       ),
     );
-    print("🔥 Firebase inicializado con opciones manuales");
+    print(" Firebase inicializado con opciones manuales");
   }
   
   runApp(const MyApp());
@@ -53,6 +53,7 @@ class MyApp extends StatelessWidget {
         '/registro': (context) => const RegisterScreen(),
         '/citas': (context) => const CitasScreen(),
         '/servicios': (context) => const ServiciosScreen(),
+        '/ver_citas': (context) => const VerCitasScreen(),
       },
     );
   }
